@@ -180,3 +180,11 @@ class ScratchSound {
 }
 
 export const sound = new ScratchSound();
+
+// Na mobiloch (iOS Safari, Chrome Android) dotyk – pointerdown – nie je „aktivácia
+// používateľa“, takže AudioContext sa pri ňom nespustí. Zvuk preto odomkneme pri
+// prvom pustení prsta, kliknutí alebo klávese kdekoľvek na stránke.
+const unlockOnGesture = () => sound.unlock();
+['pointerup', 'touchend', 'click', 'keydown'].forEach((type) => {
+  window.addEventListener(type, unlockOnGesture, { passive: true, capture: true });
+});
