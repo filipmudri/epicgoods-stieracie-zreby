@@ -111,7 +111,7 @@ class ScratchCardTest extends TestCase
         $this->postJson($ticket['reveal_url'])
             ->assertOk()
             ->assertJsonPath('result.won', true)
-            ->assertJsonPath('result.value', 3.0)
+            ->assertJsonPath('result.value', fn ($value) => (float) $value === 3.0)
             ->assertJsonPath('result.apply_url', null);
     }
 
